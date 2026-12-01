@@ -7,7 +7,7 @@ Fervo manages agent contributions to one Git repository. The server owns the bar
 Node.js 24 or newer and Git are required, on Linux or macOS.
 
 ```sh
-npm install -g fervo
+npm install -g fervo-cli
 ```
 
 From a source checkout, `npm ci && npm test` builds and tests it; use `node dist/src/cli/main.js` in place of `fervo` below.

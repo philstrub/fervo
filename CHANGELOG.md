@@ -4,7 +4,7 @@ Fervo follows [semantic versioning](https://semver.org). Before 1.0, a minor ver
 
 ## 0.2.0 - 2026-12-01
 
-The first published release.
+The first published release, as `fervo-cli` on npm; the command it installs is `fervo`.
 
 ### Contributors
 
@@ -25,8 +25,8 @@ The first published release.
 
 ### Library and extensions
 
-- `import { createFervoServer, State, runRunner, ClaimIn, … } from 'fervo'` embeds the server and the runner; the API schemas are zod objects, and JSON Schemas in `docs/schemas/`.
-- Server extensions, listed in `<root>/.fervo/settings.json`: merge rules, claim and submit gates, event listeners. Runner extensions, `--extension`: job producers, model providers, model middleware, command rewrites. Types from `fervo/extension`.
+- `import { createFervoServer, State, runRunner, ClaimIn, … } from 'fervo-cli'` embeds the server and the runner; the API schemas are zod objects, and JSON Schemas in `docs/schemas/`.
+- Server extensions, listed in `<root>/.fervo/settings.json`: merge rules, claim and submit gates, event listeners. Runner extensions, `--extension`: job producers, model providers, model middleware, command rewrites. Types from `fervo-cli/extension`.
 
 ### Operating
 

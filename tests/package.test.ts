@@ -70,9 +70,9 @@ test('the packed tarball installs, runs a node from claim to merge, and imports 
 
     const app=join(tmp,'app');mkdirSync(app);writeFileSync(join(app,'package.json'),'{"type":"module","private":true}\n');
     sh(app,'npm',['install',tarball],npm);
-    writeFileSync(join(app,'main.js'),`import { ClaimIn, createFervoServer } from 'fervo';\nconsole.log(typeof createFervoServer, ClaimIn.parse({ parent: 'n_0', scope: ['a'], intent: 'x' }).intent);\n`);
+    writeFileSync(join(app,'main.js'),`import { ClaimIn, createFervoServer } from 'fervo-cli';\nconsole.log(typeof createFervoServer, ClaimIn.parse({ parent: 'n_0', scope: ['a'], intent: 'x' }).intent);\n`);
     assert.equal(sh(app,process.execPath,['main.js']),'function x');
-    writeFileSync(join(app,'limits.ts'),`import type { ServerAPI } from 'fervo/extension';\nexport default (fervo: ServerAPI): void => { fervo.gate('claim', (actor, input) => { if (actor.kind === 'agent' && input.scope.length > 3) throw new Error('narrow it'); }); };\n`);
+    writeFileSync(join(app,'limits.ts'),`import type { ServerAPI } from 'fervo-cli/extension';\nexport default (fervo: ServerAPI): void => { fervo.gate('claim', (actor, input) => { if (actor.kind === 'agent' && input.scope.length > 3) throw new Error('narrow it'); }); };\n`);
     sh(app,process.execPath,[resolve('node_modules/typescript/bin/tsc'),'--noEmit','--strict','--module','nodenext','--moduleResolution','nodenext','--target','es2024','--types','node','--typeRoots',resolve('node_modules/@types'),'limits.ts']);
   }finally{
     if(server){server.kill('SIGTERM');await new Promise(done=>server!.on('close',done));}

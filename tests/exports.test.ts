@@ -1,7 +1,7 @@
 /**
 # Package Export Tests
 
-`fervo` and `fervo/extension` resolve by package name, at runtime and for the type checker.
+`fervo-cli` and `fervo-cli/extension` resolve by package name, at runtime and for the type checker.
 
 ## 1. What This Module Does
 Installs the package into a temporary directory as a symlink, the way `npm i <path>` does, imports both
@@ -24,17 +24,17 @@ import { join, resolve } from 'node:path';
 test('fervo and fervo/extension import by package name and type an extension',()=>{
   const tmp=mkdtempSync(join(tmpdir(),'fervo-exports-'));
   try {
-    mkdirSync(join(tmp,'node_modules'));symlinkSync(resolve('.'),join(tmp,'node_modules','fervo'),'dir');
+    mkdirSync(join(tmp,'node_modules'));symlinkSync(resolve('.'),join(tmp,'node_modules','fervo-cli'),'dir');
     writeFileSync(join(tmp,'package.json'),'{"type":"module"}\n');
-    writeFileSync(join(tmp,'runtime.js'),`import * as fervo from 'fervo';import * as extension from 'fervo/extension';
+    writeFileSync(join(tmp,'runtime.js'),`import * as fervo from 'fervo-cli';import * as extension from 'fervo-cli/extension';
 console.log(JSON.stringify({fervo:Object.keys(fervo).sort(),extension:Object.keys(extension)}));`);
     const runtime=spawnSync(process.execPath,['runtime.js'],{cwd:tmp,encoding:'utf8'});
     assert.equal(runtime.status,0,runtime.stderr);
     const keys=JSON.parse(runtime.stdout) as {fervo:string[];extension:string[]};
     for(const name of ['createFervoServer','State','openDb','runRunner','executeJob','Config','FervoError','ClaimIn','LeaseJob','JobResult','loadServerExtensions','loadRunnerExtensions','builtInProducers'])assert.ok(keys.fervo.includes(name),name);
     assert.deepEqual(keys.extension,[],'types only');
-    writeFileSync(join(tmp,'extension.ts'),`import { createFervoServer, State, ClaimIn, FervoError } from 'fervo';
-import type { PolicyRule, ModelCall, ServerAPI, RunnerAPI } from 'fervo/extension';
+    writeFileSync(join(tmp,'extension.ts'),`import { createFervoServer, State, ClaimIn, FervoError } from 'fervo-cli';
+import type { PolicyRule, ModelCall, ServerAPI, RunnerAPI } from 'fervo-cli/extension';
 export const rule: PolicyRule = { name: 'small', evaluate: (_node, verdicts) => verdicts.length ? { state: 'satisfied' } : { state: 'pending' } };
 export const model: ModelCall = async ({ prompt }) => ({ decision: { evidence: prompt, passed: true }, usage: { input_tokens: 1, output_tokens: 1 } });
 export const server = (fervo: ServerAPI): void => { fervo.registerRule(rule); fervo.gate('claim', (actor, input) => { if (input.scope.length > 5 && actor.kind === 'agent') throw new Error('narrow it'); }); fervo.on('node_merged', event => { void event.subject; }); };

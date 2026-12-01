@@ -1,6 +1,6 @@
 # HTTP API
 
-Everything the CLI and the runner do goes through this API. Use it to write a client in another language, or a harness adapter that does not shell out to `fervo`. A TypeScript client can import the request and response schemas as zod objects from `fervo` (`import { ClaimIn, ClaimOut } from 'fervo'`); every schema named below is one of those exports. Clients in other languages use the same schemas as JSON Schema (draft 2020-12), one file per name in [`docs/schemas/`](schemas/): `docs/schemas/ClaimIn.json` and so on. They allow unknown properties: the server ignores unknown request fields, and later versions may add response fields.
+Everything the CLI and the runner do goes through this API. Use it to write a client in another language, or a harness adapter that does not shell out to `fervo`. A TypeScript client can import the request and response schemas as zod objects from `fervo` (`import { ClaimIn, ClaimOut } from 'fervo-cli'`); every schema named below is one of those exports. Clients in other languages use the same schemas as JSON Schema (draft 2020-12), one file per name in [`docs/schemas/`](schemas/): `docs/schemas/ClaimIn.json` and so on. They allow unknown properties: the server ignores unknown request fields, and later versions may add response fields.
 
 ## Conventions
 

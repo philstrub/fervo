@@ -6,15 +6,15 @@ Most deployments need none: policy is `fervo.toml`, and the judge and review pro
 
 ```ts
 // A server extension
-import type { ServerAPI } from 'fervo/extension';
+import type { ServerAPI } from 'fervo-cli/extension';
 export default (fervo: ServerAPI): void => { /* fervo.registerRule, fervo.gate, fervo.on */ };
 
 // A runner extension
-import type { RunnerAPI } from 'fervo/extension';
+import type { RunnerAPI } from 'fervo-cli/extension';
 export default (fervo: RunnerAPI): void => { /* fervo.registerProducer, registerProvider, wrapModel, exec */ };
 ```
 
-The default export may be `async`. `fervo/extension` exports types only; Node strips the import, so a copied `.ts` file runs without `fervo` installed beside it (installing it, `npm i fervo` where the file lives, gives you type checking).
+The default export may be `async`. `fervo-cli/extension` exports types only; Node strips the import, so a copied `.ts` file runs without `fervo-cli` installed beside it (installing it, `npm i fervo-cli` where the file lives, gives you type checking).
 
 ## Loading
 
@@ -55,7 +55,7 @@ The default export may be `async`. `fervo/extension` exports types only; Node st
 A requirement name in `fervo.toml` that nothing registers stops `serve` at startup. The built-ins are `tests`, `frontier_gain`, `review`, `scope` and `human` ([Configuration](configuration.md#requirements)). This one makes `human` need two passing human reviews:
 
 ```ts
-import type { ServerAPI } from 'fervo/extension';
+import type { ServerAPI } from 'fervo-cli/extension';
 export default (fervo: ServerAPI): void => {
   fervo.registerRule({ name: 'human', evaluate: (_node, verdicts) => {
     const humans = verdicts.filter(v => v.producer === 'human');
@@ -70,7 +70,7 @@ export default (fervo: ServerAPI): void => {
 A gate refuses by throwing, and any throw refuses: the client gets 403 `"<claim|submit> refused by <spec>: <message>"`, and nothing is written. Gates are synchronous; an `async` gate is refused as a bug, since it would decide after the write. `actor` is the `Actor`, and `input` the parsed `ClaimIn` or `SubmitIn`. `read.get(sql, ...params)` and `read.all(sql, ...params)` run read-only SQL against the state database; a write statement throws, which refuses the call. A replayed write returns its stored response without running gates.
 
 ```ts
-import type { ServerAPI } from 'fervo/extension';
+import type { ServerAPI } from 'fervo-cli/extension';
 export default (fervo: ServerAPI): void => {
   fervo.gate('claim', (actor, _input, read) => {
     if (read.get("SELECT 1 FROM claims WHERE holder=? AND state='active'", actor.id)) throw new Error('one open claim per actor');
@@ -108,7 +108,7 @@ A request is `{provider, model, prompt, job}`, and a reply is `{decision, usage}
 A command is `{command, cwd, env, timeout}`, with `timeout` in seconds; a rewrite returns the command to run and may change any field. The runner runs the result under `sh -c` in its own process group and kills the group at the timeout and when the shell exits. A process outside the group, such as a container the Docker daemon runs, outlives that kill, so a rewrite that starts one must bound it itself.
 
 ```ts
-import type { RunnerAPI } from 'fervo/extension';
+import type { RunnerAPI } from 'fervo-cli/extension';
 export default (fervo: RunnerAPI): void => {
   fervo.exec(command => ({ ...command, command: `nice -n 10 sh -c '${command.command.replaceAll("'", "'\\''")}'` }));
 };

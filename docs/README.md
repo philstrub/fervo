@@ -28,7 +28,7 @@ The server is one process on a machine you control: a bare Git repository plus o
 - [CLI reference](cli.md): every command, its flags, its output, and its errors.
 - [HTTP API](api.md): every route, who may call it, and its request and response schemas.
 - [Extensions](extensions.md): the server and runner hook APIs, load order, failure rules.
-- Library: `import { createFervoServer, State, runRunner } from 'fervo'` embeds the server or the runner; the request and response schemas are exported as zod objects. Extension types come from `import type { PolicyRule } from 'fervo/extension'`.
+- Library: `import { createFervoServer, State, runRunner } from 'fervo-cli'` embeds the server or the runner; the request and response schemas are exported as zod objects. Extension types come from `import type { PolicyRule } from 'fervo-cli/extension'`.
 
 ## Work safely
 

@@ -40,8 +40,8 @@ jobs:
       - name: Is this version already on npm?
         id: published
         run: |
-          if npm view "fervo@${{ steps.version.outputs.version }}" version > /dev/null 2>&1; then
-            echo "[release] fervo@${{ steps.version.outputs.version }} is already on npm; nothing to stage"
+          if npm view "fervo-cli@${{ steps.version.outputs.version }}" version > /dev/null 2>&1; then
+            echo "[release] fervo-cli@${{ steps.version.outputs.version }} is already on npm; nothing to stage"
             echo "skip=true" >> "$GITHUB_OUTPUT"
           fi
       - if: steps.published.outputs.skip != 'true'

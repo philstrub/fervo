@@ -9,7 +9,7 @@ Paste the blocks in order into one bash or zsh session. Each block uses variable
 You need Node.js 24 or newer, Git, and `jq`.
 
 ```sh
-npm install -g fervo
+npm install -g fervo-cli
 W=$(mktemp -d); cd "$W"; PORT=8799; URL=http://127.0.0.1:$PORT
 ```
 

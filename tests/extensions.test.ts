@@ -48,7 +48,7 @@ test('extensions from settings register rules that policy uses; failures stop st
     assert.equal(readFileSync(join(root,'.fervo','settings.json'),'utf8'),readFileSync(defaultSettings,'utf8'),'a root without settings gets the default');
 
     const dir=join(root,'.fervo');mkdirSync(join(dir,'ext'));
-    writeFileSync(join(dir,'ext','approve.ts'),"import type { ServerAPI } from 'fervo/extension';\nexport default (fervo: ServerAPI): void => { fervo.registerRule({ name: 'human', evaluate: () => ({ state: 'satisfied' }) }); };\n");
+    writeFileSync(join(dir,'ext','approve.ts'),"import type { ServerAPI } from 'fervo-cli/extension';\nexport default (fervo: ServerAPI): void => { fervo.registerRule({ name: 'human', evaluate: () => ({ state: 'satisfied' }) }); };\n");
     mkdirSync(join(dir,'node_modules','fervo-rule-extra'),{recursive:true});
     writeFileSync(join(dir,'node_modules','fervo-rule-extra','package.json'),JSON.stringify({name:'fervo-rule-extra',type:'module',exports:{'.':{import:'./index.js'}}}));
     writeFileSync(join(dir,'node_modules','fervo-rule-extra','index.js'),"export default async fervo => { await null; fervo.registerRule({ name: 'extra', evaluate: () => ({ state: 'pending' }) }); };\n");

@@ -8,8 +8,8 @@ Re-exports the server factory, the state writer, the runner, the store and the A
 ## 2. Why This Module Exists
 The CLI was the only way in, so nothing could embed a server, drive a runner, or type an extension.
 ## 3. How It Fits in the Architecture
-`import { createFervoServer } from 'fervo'`. The CLI is one consumer of these exports: `serve` and
-`runner` translate flags into the same calls. Extension types live in `fervo/extension`.
+`import { createFervoServer } from 'fervo-cli'`. The CLI is one consumer of these exports: `serve` and
+`runner` translate flags into the same calls. Extension types live in `fervo-cli/extension`.
 ## 4. Key Concepts
 Exports are the public API from 0.2.0 on; anything not exported here is internal.
 */
