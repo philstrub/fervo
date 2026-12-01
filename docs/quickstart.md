@@ -4,19 +4,16 @@ This page runs a complete Fervo instance on one machine with a toy repository. T
 
 Paste the blocks in order into one bash or zsh session. Each block uses variables set by the earlier ones.
 
-## 1. Build Fervo
+## 1. Install Fervo
 
 You need Node.js 24 or newer, Git, and `jq`.
 
 ```sh
-cd /path/to/fervo   # your Fervo checkout
-npm ci && npm test
-FERVO_SRC=$(pwd)
+npm install -g fervo
 W=$(mktemp -d); cd "$W"; PORT=8799; URL=http://127.0.0.1:$PORT
-mkdir bin && ln -s "$FERVO_SRC/dist/src/cli/main.js" bin/fervo && PATH=$W/bin:$PATH
 ```
 
-After `npm install -g`, `fervo` is on your PATH and the symlink is unnecessary.
+To run a source checkout instead, build it with `npm ci && npm test` there and put a `fervo` symlink to its `dist/src/cli/main.js` on your PATH.
 
 ## 2. Create a repository with a policy
 

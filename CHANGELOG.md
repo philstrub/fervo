@@ -2,7 +2,7 @@
 
 Fervo follows [semantic versioning](https://semver.org). Before 1.0, a minor version may break the CLI, the HTTP API, the library exports or the extension API; each such break is listed under **Breaking**. The database schema migrates forward on `serve`, so an upgrade needs only a restart.
 
-## 0.2.0 - unreleased
+## 0.2.0 - 2026-12-01
 
 The first published release.
 
