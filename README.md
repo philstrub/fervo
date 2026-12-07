@@ -94,3 +94,7 @@ fervo status <node-id> --wait
 Each write needs a unique `--key`; replaying the same key and body returns the original response. `status` reports `next_action`. If it says `rebase`, create a new claim with `--parent <current-main-node> --supersedes <old-node>`, rebase the change and submit under that new lease. `fervo renew <lease-id> --key <key>` extends a long-running claim. Human commands `merge`, `veto`, `revert`, and `review` record overrides.
 
 `skill/SKILL.md` gives coding agents the short form of this workflow.
+
+## Authors
+
+Fervo is written by [Filippo Strub](https://github.com/philstrub) and [Roshan Patel](https://github.com/roshan-k-patel), and released under the [MIT license](LICENSE).

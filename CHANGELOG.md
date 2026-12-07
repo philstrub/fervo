@@ -2,6 +2,13 @@
 
 Fervo follows [semantic versioning](https://semver.org). Before 1.0, a minor version may break the CLI, the HTTP API, the library exports or the extension API; each such break is listed under **Breaking**. The database schema migrates forward on `serve`, so an upgrade needs only a restart.
 
+## 0.2.1 - 2026-12-06
+
+No change to the CLI, the server or the API.
+
+- `package.json` lists both authors under `contributors`, and the README has an Authors section.
+- The agent guide says that `delta`, `interval` and `main.score` are in baseline units.
+
 ## 0.2.0 - 2026-12-01
 
 The first published release, as `fervo-cli` on npm; the command it installs is `fervo`.

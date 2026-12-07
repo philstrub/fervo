@@ -74,7 +74,7 @@ If a command fails with no clear answer (a network error or a crash), run the id
 | `status` | `state`, `outcome`, `delta`, `interval`, `reason`, `next_action` | the next step |
 | yourself | each `--key` with its exact arguments | safe replays |
 
-`delta` is the gain over the parent. `interval` and `main.score` are absolute scores.
+`delta` is the gain over the parent. `interval` and `main.score` are absolute scores. All three are in baseline units: `n_0` scores 1, and a score of 2 means the weighted metrics are at twice their baseline values. To report a raw metric value, run the metric's command.
 
 ## Clean up
 
