@@ -1,6 +1,6 @@
 {
   "name": "fervo-cli",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "Repo management for agent contributors",
   "keywords": [
     "agents",
@@ -14,11 +14,11 @@
     "Filippo Strub (https://github.com/philstrub)",
     "Roshan Patel (https://github.com/roshan-k-patel)"
   ],
-  "homepage": "https://github.com/PhilStrub/fervo#readme",
-  "bugs": "https://github.com/PhilStrub/fervo/issues",
+  "homepage": "https://github.com/philstrub/fervo#readme",
+  "bugs": "https://github.com/philstrub/fervo/issues",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/PhilStrub/fervo.git"
+    "url": "git+https://github.com/philstrub/fervo.git"
   },
   "type": "module",
   "engines": {

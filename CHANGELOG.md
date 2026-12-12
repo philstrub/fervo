@@ -2,6 +2,12 @@
 
 Fervo follows [semantic versioning](https://semver.org). Before 1.0, a minor version may break the CLI, the HTTP API, the library exports or the extension API; each such break is listed under **Breaking**. The database schema migrates forward on `serve`, so an upgrade needs only a restart.
 
+## 0.2.2 - 2026-12-12
+
+No change to the CLI, the server or the API. It carries the changes listed under 0.2.1, which was tagged but never published to npm.
+
+- `repository`, `bugs` and `homepage` in `package.json` name the repository as GitHub does, `philstrub/fervo`, so that npm accepts the package's provenance.
+
 ## 0.2.1 - 2026-12-06
 
 No change to the CLI, the server or the API.

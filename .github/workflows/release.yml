@@ -9,7 +9,7 @@ on:
 
 jobs:
   publish:
-    if: github.repository == 'PhilStrub/fervo'
+    if: github.repository == 'philstrub/fervo'
     runs-on: ubuntu-latest
     # The public repository lets only v* tags run in this environment, and npm trusts only this
     # repository, this workflow file and this environment.
@@ -47,4 +47,4 @@ jobs:
       - if: steps.published.outputs.skip != 'true'
         run: npm stage publish
       - if: steps.published.outputs.skip != 'true'
-        run: echo "[release] staged; approve it with 'npm stage list fervo' and 'npm stage approve <id>', or on npmjs.com"
+        run: echo "[release] staged; approve it with 'npm stage list fervo-cli' and 'npm stage approve <id>', or on npmjs.com"
